@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisa de CEP</title>
+</head>
+<body>
+    <h1>Pesquisa de CEP</h1>
+    <p>Digite um CEP:</p>
+    <input type="text" id="CEP" placeholder="Digite o CEP. ex: 01001000" maxlength="8">
+    <button id="verify">Consultar</button>
+
+    <p id="resultado">isso aqui ó</p>
+    <script>
+        const botaoConsultar = document.getElementById('verify');
+
+        async function consultarCEP(){
+            const cepinput = document.getElementById('CEP').value;
+
+            const res = document.getElementById('resultado');
+
+
+            const url = await fetch(`https://viacep.com.br/ws/${cepinput}/json/`)
+            const dados = await url.json();
+
+            res.textContent = JSON.stringify(dados);
+        }
+
+        botaoConsultar.addEventListener("click", consultarCEP);
+    </script>
+</body>
+</html>
